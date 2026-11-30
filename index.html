@@ -249,6 +249,16 @@ footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wr
   to { transform: translate(var(--dx), var(--dy)) rotate(calc(var(--rot) + var(--spin))); }
 }
 
+
+/* ---------- full-width photo bands: the photo holds still while the page scrolls past it,
+   and the next section slides up over it ---------- */
+.band { position: relative; height: 78vh; min-height: 360px; clip-path: inset(0); background: #111; }
+.band img { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.band + section, section + .band { position: relative; }
+#writing, #about { position: relative; background: var(--paper); }
+@media (max-width: 700px) { .band { height: 55vh; min-height: 280px; } }
+@media (prefers-reduced-motion: reduce) { .band { clip-path: none; } .band img { position: absolute; height: 100%; } }
+
 /* ---------- extra motion ---------- */
 .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 30; background: var(--safelight); transform-origin: left; transform: scaleX(0); pointer-events: none; }
 .dateline .city { display: inline-block; min-width: 1ch; }
@@ -310,6 +320,8 @@ footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wr
   </div>
 </div>
 
+<div class="band" aria-hidden="true"><img src="bands/crowd.jpg" alt="" loading="lazy" style="--pos: 50% 40%"></div>
+
 <section id="writing">
   <div class="clips-float" id="clips-float" aria-hidden="true"></div>
   <div class="sec-head rv">
@@ -327,6 +339,8 @@ footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wr
   <div class="sheet rv" id="sheet"></div>
   <p class="note mono">Placeholder frames. Your photos drop in here.</p>
 </section>
+
+<div class="band" aria-hidden="true"><img src="bands/sofa.jpg" alt="" loading="lazy" style="--pos: 50% 45%"></div>
 
 <section id="about">
   <div class="about">
