@@ -225,8 +225,6 @@ footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wr
 
 
 /* ---------- depth: hero tilt + darkroom ---------- */
-.hero { perspective: 1400px; }
-.hero-frame { transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.7,.1,1); }
 .hero-frame .ph { box-shadow: 0 30px 60px -20px rgba(0,0,0,.45); }
 .name { transition: transform .6s cubic-bezier(.2,.7,.1,1); }
 
@@ -494,16 +492,6 @@ footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wr
   paintAll();
 
 
-  // ---- hero 3D tilt ----
-  const heroEl = document.querySelector('.hero'), frameEl = document.querySelector('.hero-frame'), nameEl = document.querySelector('.name');
-  if (!reduce && matchMedia('(hover: hover)').matches) {
-    heroEl.addEventListener('mousemove', e => {
-      const r = heroEl.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      frameEl.style.transform = `rotateY(${x * -10}deg) rotateX(${y * 8}deg) translateZ(20px)`;
-      nameEl.style.transform = `translate(${x * -14}px, ${y * -8}px)`;
-    });
-    heroEl.addEventListener('mouseleave', () => { frameEl.style.transform = ''; nameEl.style.transform = ''; });
-  }
 
 
   // ---- floating newsprint clippings (real bylined clips) behind the writing ----
