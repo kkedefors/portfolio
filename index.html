@@ -302,9 +302,8 @@ footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wr
     <p class="lede">Journalist and photographer reporting on <em>international news, culture</em> and <em>power</em>, from the Bay Area to Seoul to Stockholm.</p>
   </div>
   <figure class="hero-frame" style="margin:0">
-    <div class="ph"><canvas id="hero-canvas" class="develop" data-seed="7" data-tone="warm" aria-label="Placeholder for your lead photograph"></canvas></div>
+    <div class="ph"><canvas id="hero-canvas" class="develop" data-seed="7" data-tone="warm" aria-label="Lead photograph"></canvas></div>
     <div class="safelight-wash"></div>
-    <figcaption class="caption mono"><span>Frame 01 · Your lead photo</span><span>Placeholder</span></figcaption>
   </figure>
 </header>
 
@@ -337,7 +336,6 @@ footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wr
     <span class="mono">Click to enlarge</span>
   </div>
   <div class="sheet rv" id="sheet"></div>
-  <p class="note mono">Placeholder frames. Your photos drop in here.</p>
 </section>
 
 <div class="band" aria-hidden="true"><img src="bands/sofa.jpg" alt="" loading="lazy" style="--pos: 50% 45%"></div>
@@ -345,8 +343,7 @@ footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wr
 <section id="about">
   <div class="about">
     <div class="rv">
-      <div class="ph"><canvas data-seed="21" data-tone="cool" aria-label="Placeholder for your portrait"></canvas></div>
-      <div class="caption mono"><span>Portrait</span><span>Placeholder</span></div>
+      <div class="ph"><canvas data-seed="21" data-tone="cool" aria-label="Portrait"></canvas></div>
     </div>
     <div class="bio rv">
       <p>I'm a Swedish and Korean-American freelance journalist based in the San Francisco Bay Area, reporting on international news, culture and power.</p>
@@ -442,7 +439,7 @@ footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wr
   photos.forEach((p, i) => {
     const b = document.createElement('button');
     b.className = 'frame' + (p.wide ? ' wide' : '');
-    b.setAttribute('aria-label', `Open placeholder photo ${i + 1}, ${p.place}`);
+    b.setAttribute('aria-label', `Open photo ${i + 1}${p.place ? ', ' + p.place : ''}`);
     b.innerHTML = `<div class="ph">${p.img ? `<img src="${p.img}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:${p.pos || '50% 50%'}">` : `<canvas data-seed="${100 + i * 13}" data-tone="${i % 2 ? 'cool' : 'warm'}"></canvas>`}</div>
       <div class="num mono"><span>▸ ${String(i + 1).padStart(2, '0')}A</span><span>${p.place}</span></div>`;
     b.addEventListener('click', () => openLb(i));
@@ -552,7 +549,7 @@ footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wr
     if (ph.img) { lbc.style.display = 'none'; lbi.style.display = 'block'; lbi.src = ph.img; lbi.style.animation = 'none'; void lbi.offsetWidth; lbi.style.animation = 'develop 1.4s ease-out both'; }
     else { lbi.style.display = 'none'; lbc.style.display = ''; lbc.width = 1500; lbc.height = 1000;
       paint(lbc, 100 + cur * 13, cur % 2 ? 'cool' : 'warm'); lbc.style.animation = 'none'; void lbc.offsetWidth; lbc.style.animation = ''; }
-    document.getElementById('lb-cap').textContent = `${photos[cur].place} · Your caption here`;
+    document.getElementById('lb-cap').textContent = photos[cur].place || '';
     document.getElementById('lb-num').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(photos.length).padStart(2, '0')}`;
   }
   function openLb(i) { lastFocus = document.activeElement; show(i); lb.classList.add('open'); document.getElementById('lb-close').focus(); }
