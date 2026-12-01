@@ -158,8 +158,8 @@ section { padding: clamp(64px, 9vw, 128px) var(--gutter); }
 .sheet::before { top: 8px; } .sheet::after { bottom: 8px; }
 .frame { position: relative; margin: 0; cursor: zoom-in; background: none; border: 0; padding: 0; color: inherit; text-align: left; font: inherit; }
 .frame.wide { grid-column: span 2; }
-.frame .ph { aspect-ratio: 3 / 2; overflow: hidden; background: #222; }
-.frame.wide .ph { aspect-ratio: 3 / 1.4; }
+.frame .ph { aspect-ratio: 4 / 5; overflow: hidden; background: #222; }
+.frame.wide .ph { aspect-ratio: 8.15 / 5; }
 .frame canvas, .frame .ph img { width: 100%; height: 100%; transition: transform .8s cubic-bezier(.2,.7,.1,1), filter .6s ease; filter: grayscale(1) contrast(1.05); }
 .frame:hover canvas, .frame:focus-visible canvas, .frame:hover .ph img, .frame:focus-visible .ph img { transform: scale(1.05); filter: grayscale(0); }
 .frame .num { display: flex; justify-content: space-between; margin-top: 6px; color: #e0a03a; font-size: 11px; }
@@ -417,9 +417,18 @@ footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wr
       { hed: '‘Call Her Daddy’’s Alex Cooper debuts her Vegas-style live tour at MGM this week', dek: '“I know I make previous generations uncomfortable. Some of my mom’s friends are like, ‘Oh my God, has your daughter lost her mind?’ And that’s when I know I’m doing something right,” Cooper told the Globe.', meta: 'The Boston Globe · Nov 2023', img: 'thumbs/alex-cooper.jpg', url: 'https://www.bostonglobe.com/2023/11/01/arts/call-her-daddys-alex-cooper-debuts-her-vegas-style-live-tour-mgm-this-week/' } ]},
   ];
   const photos = [
-    { place: '', wide: true, img: 'photos/p01.jpg', pos: '50% 28%' }, { place: 'Jeju' }, { place: 'Jeju' },
-    { place: 'Tokyo' }, { place: 'Bangkok' }, { place: 'Hong Kong', wide: true },
-    { place: 'Seoul' }, { place: 'Dallas' },
+    { place: '', wide: true, img: 'photos/p01.jpg', pos: '50% 28%' },
+    { place: 'Japan', img: 'photos/p02.jpg', pos: '50% 22%' },
+    { place: 'Japan', img: 'photos/p03.jpg', pos: '50% 30%' },
+    { place: 'Kyoto', wide: true, img: 'photos/p04.jpg', pos: '50% 45%' },
+    { place: 'Japan', img: 'photos/p11.jpg', pos: '50% 35%' },
+    { place: 'Japan', img: 'photos/p10.jpg', pos: '50% 25%' },
+    { place: 'Kyoto', wide: true, img: 'photos/p05.jpg', pos: '50% 50%' },
+    { place: 'Japan', img: 'photos/p08.jpg', pos: '50% 30%' },
+    { place: 'Japan', img: 'photos/p07.jpg', pos: '30% 40%' },
+    { place: 'Tokyo', wide: true, img: 'photos/p12.jpg', pos: '50% 45%' },
+    { place: 'Japan', img: 'photos/p09.jpg', pos: '38% 45%' },
+    { place: 'Tokyo', img: 'photos/p06.jpg', pos: '52% 60%' },
   ];
 
   // ---- writing ----
